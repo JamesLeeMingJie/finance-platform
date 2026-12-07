@@ -38,8 +38,7 @@ public class TransactionController {
 
     TransactionService.CreationResult result = service.create(idempotencyKey, request);
 
-    // 201 Created for a new transaction, 200 OK when it is a repeat of an earlier
-    // request
+    // 201 Created for a new transaction, 200 OK when it is a repeat of an earlier request
     HttpStatus status = result.created() ? HttpStatus.CREATED : HttpStatus.OK;
     return ResponseEntity.status(status).body(result.transaction());
   }
