@@ -34,8 +34,8 @@ public class OutboxRelay {
     this.kafkaTemplate = kafkaTemplate;
   }
 
-  // fixedDelay: wait 1 second AFTER the previous run finishes, so runs never overlap
-  @Scheduled(fixedDelay = 1000)
+  // fixedDelay: wait 5 seconds AFTER the previous run finishes, so runs never overlap
+  @Scheduled(fixedDelay = 5000)
   public void publishPending() {
     List<OutboxEvent> pending = repository.findTop100ByPublishedAtIsNullOrderByCreatedAtAsc();
 
